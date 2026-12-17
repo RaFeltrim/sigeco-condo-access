@@ -130,25 +130,27 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     it('should have add resident form', () => {
       // Wait for page to fully load
       cy.contains('Total de Moradores', { timeout: 10000 }).should('be.visible');
-      // Check form fields exist
-      cy.get('#nome', { timeout: 5000 }).should('be.visible');
-      cy.get('#email', { timeout: 5000 }).should('be.visible');
-      cy.get('#telefone', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="btn-novo-morador"]').click();
+      cy.get('[data-testid="input-nome-morador"]', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="input-email-morador"]', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="input-telefone-morador"]', { timeout: 5000 }).should('be.visible');
     });
 
     it('should validate required fields', () => {
       cy.contains('Total de Moradores', { timeout: 10000 }).should('be.visible');
-      cy.get('button[type="submit"]', { timeout: 5000 }).click();
-      cy.contains('Campos obrigatórios faltando', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="btn-novo-morador"]').click();
+      cy.contains('button', 'Cadastrar Morador').click();
+      cy.contains('Erro na validação', { timeout: 5000 }).should('be.visible');
     });
 
     it('should validate phone format', () => {
       cy.contains('Total de Moradores', { timeout: 10000 }).should('be.visible');
-      cy.get('#nome', { timeout: 5000 }).type('Test User');
-      cy.get('#email').type('test@test.com');
-      cy.get('#telefone').type('123');
-      cy.get('#documento').type('12345678901');
-      cy.get('button[type="submit"]').click();
+      cy.get('[data-testid="btn-novo-morador"]').click();
+      cy.get('[data-testid="input-nome-morador"]', { timeout: 5000 }).type('Test User');
+      cy.get('[data-testid="input-email-morador"]').type('test@test.com');
+      cy.get('[data-testid="input-telefone-morador"]').type('123');
+      cy.get('input[placeholder="CPF ou RG"]').first().type('111.444.777-35');
+      cy.contains('button', 'Cadastrar Morador').click();
       cy.contains('Telefone inválido', { timeout: 5000 }).should('be.visible');
     });
 
@@ -185,12 +187,14 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
       // Wait for page to fully load
       cy.contains('Agendamentos Hoje', { timeout: 10000 }).should('be.visible');
       // Check form fields exist
-      cy.get('#visitante', { timeout: 5000 }).should('be.visible');
-      cy.get('#destino-agendamento', { timeout: 5000 }).should('be.visible');
+      cy.contains('button', 'Novo Agendamento').click();
+      cy.get('input[placeholder="Nome completo"]', { timeout: 5000 }).should('be.visible');
+      cy.get('input[placeholder="Ex: Apto 101"]', { timeout: 5000 }).should('be.visible');
     });
 
     it('should validate required fields', () => {
       cy.contains('Agendamentos Hoje', { timeout: 10000 }).should('be.visible');
+      cy.contains('button', 'Novo Agendamento').click();
       cy.get('button', { timeout: 5000 }).contains('Agendar Visita').click();
       cy.contains('Campos obrigatórios faltando', { timeout: 5000 }).should('be.visible');
     });
@@ -199,9 +203,9 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
       // Wait for page to fully load
       cy.contains('Agendamentos Hoje', { timeout: 10000 }).should('be.visible');
       // Try to schedule at the same time/place as existing appointment
-      cy.get('#visitante', { timeout: 5000 }).type('Test Visitor');
-      cy.get('#destino-agendamento').click();
-      cy.contains('Apto 205', { timeout: 5000 }).click({ force: true });
+      cy.contains('button', 'Novo Agendamento').click();
+      cy.get('input[placeholder="Nome completo"]', { timeout: 5000 }).type('Test Visitor');
+      cy.get('input[placeholder="Ex: Apto 101"]').type('Apto 205');
       // Set date and time that conflicts
       cy.get('button').contains('Agendar Visita').click();
       // Should show conflict or success based on implementation

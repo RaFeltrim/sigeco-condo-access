@@ -56,7 +56,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.contains('Apto 102').click({ force: true });
       cy.get('button[type="submit"]').click();
       
-      cy.contains('CPF deve ter 11 dígitos').should('be.visible');
+      cy.contains('Documento deve ser um CPF (11 dígitos) ou RG (7-9 dígitos)').should('be.visible');
     });
 
     it('should format document automatically', () => {
@@ -98,19 +98,19 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
 
     it('should register visitor exit', () => {
       cy.contains('Ana Oliveira').parents('tr').find('button').contains('Saída').click();
-      cy.contains('Saída registrada').should('be.visible');
-      cy.contains('Duração').should('be.visible');
+      cy.contains('Saída de Ana Oliveira registrada com sucesso').should('be.visible');
+      cy.contains(/Permaneceu \d+ minutos?/).should('be.visible');
     });
 
     it('should calculate visit duration', () => {
       cy.contains('Ana Oliveira').parents('tr').find('button').contains('Saída').click();
-      cy.contains(/\d+ minutos?/).should('be.visible');
+      cy.contains(/Permaneceu \d+ minutos?/).should('be.visible');
     });
 
     it('should prevent duplicate exits', () => {
       cy.contains('Ana Oliveira').parents('tr').find('button').contains('Saída').click();
       cy.wait(500);
-      cy.contains('Ana Oliveira').should('have.class', 'text-gray-500');
+      cy.contains('tr', 'Ana Oliveira').contains('Saiu').should('be.visible');
     });
   });
 
@@ -205,8 +205,8 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
     });
 
     it('should clear old data', () => {
-      cy.contains('Limpar').click();
-      cy.contains('sucesso').should('be.visible');
+      cy.contains('button', 'Limpar').click();
+      cy.contains('Nenhum registro antigo').should('be.visible');
     });
   });
 

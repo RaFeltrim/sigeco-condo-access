@@ -54,6 +54,7 @@ const GerenciamentoMoradoresPage = () => {
   const [formErrors, setFormErrors] = useState<{
     telefone?: string;
     documento?: string;
+    email?: string;
   }>({});
   const [moradorToDelete, setMoradorToDelete] = useState<Morador | null>(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -68,7 +69,7 @@ const GerenciamentoMoradoresPage = () => {
       email: "ana.silva@email.com",
       telefone: "(11) 99999-1234",
       unidade: "Apto 101",
-      documento: "123.456.789-00",
+      documento: "111.444.777-35",
       tipo: "Proprietário",
       status: "Ativo",
       dataCadastro: "15/01/2024"
@@ -79,7 +80,7 @@ const GerenciamentoMoradoresPage = () => {
       email: "joao.santos@email.com",
       telefone: "(11) 99999-5678",
       unidade: "Apto 102",
-      documento: "987.654.321-00",
+      documento: "529.982.247-25",
       tipo: "Locatário",
       status: "Ativo",
       dataCadastro: "22/01/2024"
@@ -90,7 +91,7 @@ const GerenciamentoMoradoresPage = () => {
       email: "maria.oliveira@email.com",
       telefone: "(11) 99999-9012",
       unidade: "Apto 205",
-      documento: "456.789.123-00",
+      documento: "390.533.447-05",
       tipo: "Proprietário",
       status: "Ativo",
       dataCadastro: "08/02/2024"
@@ -101,7 +102,7 @@ const GerenciamentoMoradoresPage = () => {
       email: "carlos.pereira@email.com",
       telefone: "(11) 99999-3456",
       unidade: "Apto 304",
-      documento: "321.654.987-00",
+      documento: "145.382.067-17",
       tipo: "Proprietário",
       status: "Inativo",
       dataCadastro: "12/12/2023"
@@ -134,8 +135,12 @@ const GerenciamentoMoradoresPage = () => {
     e.preventDefault();
     
     // MRD-RBF-003: Validate phone and document
-    const errors: { telefone?: string; documento?: string } = {};
-    
+    const errors: { telefone?: string; documento?: string; email?: string } = {};
+
+    if (novoMorador.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novoMorador.email)) {
+      errors.email = "Email inválido";
+    }
+
     // Validate phone if provided
     if (novoMorador.telefone && !validatePhone(novoMorador.telefone)) {
       errors.telefone = "Telefone inválido. Use o formato (11) 99999-9999";
@@ -531,7 +536,7 @@ const GerenciamentoMoradoresPage = () => {
                     Preencha os dados do novo morador
                   </DialogDescription>
                 </DialogHeader>
-                <form onSubmit={handleCadastroMorador} className="space-y-4" data-testid="form-cadastro-morador">
+                <form onSubmit={handleCadastroMorador} className="space-y-4" data-testid="form-cadastro-morador" noValidate>
                   <div className="space-y-2">
                     <Label>Nome Completo *</Label>
                     <Input
@@ -553,6 +558,7 @@ const GerenciamentoMoradoresPage = () => {
                       onChange={(e) => setNovoMorador({...novoMorador, email: e.target.value})}
                       required
                     />
+                    {formErrors.email && <p className="text-sm text-destructive">{formErrors.email}</p>}
                   </div>
 
                   <div className="space-y-2">
@@ -781,7 +787,7 @@ const GerenciamentoMoradoresPage = () => {
             </DialogDescription>
           </DialogHeader>
           {editingMorador && (
-            <form onSubmit={handleEditSubmit} className="space-y-4">
+            <form onSubmit={handleEditSubmit} className="space-y-4" noValidate>
               <div className="space-y-2">
                 <Label>Nome Completo *</Label>
                 <Input

@@ -15,7 +15,7 @@ describe('Moradores - Add New Resident', () => {
     
     // Navigate to Moradores page
     cy.contains('button', 'Gerenciamento de Moradores').click();
-    cy.url().should('include', '/moradores');
+    cy.url().should('include', '/admin-dashboard');
   });
 
   it('should add a new resident and display it in the table', () => {
@@ -37,7 +37,7 @@ describe('Moradores - Add New Resident', () => {
       cy.contains('[role="option"]', '103').click();
       
       // Fill in document
-      cy.get('input[placeholder="CPF ou RG"]').first().type('123.456.789-01');
+      cy.get('input[placeholder="CPF ou RG"]').first().type('111.444.777-35');
       
       // Select type
       cy.contains('label', 'Tipo').parent().find('button').click();
@@ -57,7 +57,7 @@ describe('Moradores - Add New Resident', () => {
       cy.contains('table tbody tr', 'Eduardo Test Silva').should('exist');
       cy.contains('table tbody tr', 'eduardo.test@email.com').should('exist');
       cy.contains('table tbody tr', '(11) 98888-7777').should('exist');
-      cy.contains('table tbody tr', '123.456.789-01').should('exist');
+      cy.contains('table tbody tr', '111.444.777-35').should('exist');
     });
   });
 
@@ -69,7 +69,7 @@ describe('Moradores - Add New Resident', () => {
     cy.contains('button', 'Cadastrar Morador').click();
     
     // Should show validation error
-    cy.contains('Campos obrigatórios faltando').should('be.visible');
+    cy.contains('Erro na validação').should('be.visible');
     
     // Table should remain unchanged
     cy.get('table tbody tr').should('have.length', 4); // Initial 4 residents
@@ -89,7 +89,7 @@ describe('Moradores - Add New Resident', () => {
     cy.contains('[role="option"]', '103').click();
     
     // Document
-    cy.get('input[placeholder="CPF ou RG"]').first().type('123.456.789-01');
+    cy.get('input[placeholder="CPF ou RG"]').first().type('111.444.777-35');
     
     // Type
     cy.contains('label', 'Tipo').parent().find('button').click();
@@ -109,7 +109,7 @@ describe('Moradores - Add New Resident', () => {
     cy.get('[data-testid="input-email-morador"]').type('persist@test.com');
     cy.contains('label', 'Unidade').parent().find('button').click();
     cy.contains('[role="option"]', '103').click();
-    cy.get('input[placeholder="CPF ou RG"]').first().type('999.888.777-66');
+    cy.get('input[placeholder="CPF ou RG"]').first().type('529.982.247-25');
     cy.contains('label', 'Tipo').parent().find('button').click();
     cy.contains('[role="option"]', 'Locatário').click();
     cy.contains('button', 'Cadastrar Morador').click();

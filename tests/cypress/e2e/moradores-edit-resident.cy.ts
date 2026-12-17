@@ -11,7 +11,7 @@ describe('Moradores - Edit Resident', () => {
     cy.get('input[type="password"]').type('senha123');
     cy.get('button[type="submit"]').click();
     cy.contains('button', 'Gerenciamento de Moradores').click();
-    cy.url().should('include', '/moradores');
+    cy.url().should('include', '/admin-dashboard');
   });
 
   it('should edit an existing resident and update the table', () => {

@@ -230,7 +230,7 @@ const AgendamentoPage = () => {
                 Preencha os dados para agendar uma nova visita
               </DialogDescription>
             </DialogHeader>
-            <form onSubmit={handleNovoAgendamento} className="space-y-4">
+            <form onSubmit={handleNovoAgendamento} className="space-y-4" noValidate>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Nome do Visitante *</Label>
