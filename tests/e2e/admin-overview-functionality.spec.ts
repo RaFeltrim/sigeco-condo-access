@@ -12,8 +12,8 @@ const ADMIN_PASSWORD = 'a';
 // Helper function to login
 async function login(page: Page) {
   await page.goto(BASE_URL);
-  await page.fill('input[name="username"], input[type="text"]', ADMIN_USERNAME);
-  await page.fill('input[name="password"], input[type="password"]', ADMIN_PASSWORD);
+  await page.fill('#username', ADMIN_USERNAME);
+  await page.fill('#password', ADMIN_PASSWORD);
   await page.click('button[type="submit"]');
   await page.waitForURL('**/admin-dashboard');
 }

@@ -7,8 +7,8 @@
 describe('Agendamentos - Add Appointment', () => {
   beforeEach(() => {
     cy.visit('/');
-    cy.get('input[type="text"]').type('admin');
-    cy.get('input[type="password"]').type('senha123');
+    cy.get('#username').type('admin');
+    cy.get('#password').type('senha123');
     cy.get('button[type="submit"]').click();
     cy.contains('button', 'Agendamento').click();
     cy.url().should('include', '/admin-dashboard');
@@ -35,7 +35,7 @@ describe('Agendamentos - Add Appointment', () => {
       cy.get('input[type="time"]').type('10:00');
       
       // Fill motivo
-      cy.get('button[role="combobox"]').click();
+      cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
       cy.get('[role="option"]').contains('Manutenção').click();
       
       // Submit
@@ -70,7 +70,7 @@ describe('Agendamentos - Add Appointment', () => {
     cy.get('input[type="date"]').type('2020-01-01');
     cy.get('input[type="time"]').type('10:00');
     
-    cy.get('button[role="combobox"]').click();
+    cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
       cy.get('[role="option"]').contains('Outro').click();
     
     cy.contains('button[type="submit"]', 'Agendar Visita').click();
@@ -93,7 +93,7 @@ describe('Agendamentos - Add Appointment', () => {
     cy.contains('label', 'Destino da Visita').parent().find('input').type('Apto 205');
     cy.get('input[type="date"]').type(dateStr);
     cy.get('input[type="time"]').type('14:00');
-    cy.get('button[role="combobox"]').click();
+    cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
       cy.get('[role="option"]').contains('Outro').click();
     cy.contains('button[type="submit"]', 'Agendar Visita').click();
     cy.contains('Agendamento criado com sucesso').should('be.visible');
@@ -107,7 +107,7 @@ describe('Agendamentos - Add Appointment', () => {
     cy.contains('label', 'Destino da Visita').parent().find('input').type('Apto 205');
     cy.get('input[type="date"]').type(dateStr);
     cy.get('input[type="time"]').type('14:30'); // 30 minutes later
-    cy.get('button[role="combobox"]').click();
+    cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
       cy.get('[role="option"]').contains('Outro').click();
     cy.contains('button[type="submit"]', 'Agendar Visita').click();
     

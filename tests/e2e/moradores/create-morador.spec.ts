@@ -13,8 +13,8 @@ test.describe('Create Morador Flow', () => {
     await page.goto('/');
     
     // Login as admin with correct credentials
-    await page.fill('input[name="username"], input[type="text"]', 'admin');
-    await page.fill('input[name="password"], input[type="password"]', 'a');
+    await page.fill('#username', 'admin');
+    await page.fill('#password', 'a');
     await page.click('button[type="submit"]');
     
     // Wait for admin dashboard to load

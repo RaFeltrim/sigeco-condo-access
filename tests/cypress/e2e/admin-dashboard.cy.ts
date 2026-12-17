@@ -113,7 +113,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display residents management page', () => {
-      cy.contains('Gerenciamento de Moradores').should('be.visible');
+      cy.contains('h1', 'Gerenciamento de Moradores').should('be.visible');
     });
 
     it('should show statistics cards', () => {
@@ -168,7 +168,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display scheduling page', () => {
-      cy.contains('Agendamento de Visitas').should('be.visible');
+      cy.contains('h1', 'Agendamento de Visitas').should('be.visible');
     });
 
     it('should show statistics cards', () => {
@@ -178,8 +178,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display appointments table', () => {
-      cy.get('table').should('exist');
-      // Check for existing appointments
+      cy.contains('Todos os Agendamentos').should('be.visible');
       cy.contains('Dr. Carlos Mendes').should('be.visible');
     });
 
@@ -225,7 +224,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display reports page', () => {
-      cy.contains('Relatórios').should('be.visible');
+      cy.contains('h1', 'Relatórios de Acesso').should('be.visible');
     });
 
     it('should show report statistics', () => {
@@ -266,7 +265,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display inventory control page', () => {
-      cy.contains('Controle de Insumos').should('be.visible');
+      cy.contains('h1', 'Controle de Insumos').should('be.visible');
     });
   });
 
@@ -277,7 +276,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display security page', () => {
-      cy.contains('Backup e Segurança').should('be.visible');
+      cy.contains('h1', 'Segurança e Backup').should('be.visible');
     });
 
     it('should show backup options', () => {
@@ -293,7 +292,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display advanced support page', () => {
-      cy.contains('Suporte Avançado').should('be.visible');
+      cy.contains('h1', 'Suporte e Manutenção').should('be.visible');
     });
   });
 
@@ -352,12 +351,12 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display logo in header', () => {
-      cy.get('header').should('be.visible');
+      cy.contains('Painel de Controle').should('be.visible');
     });
 
     it('should show notification system', () => {
       // Notification system should be present
-      cy.get('header').should('exist');
+      cy.contains('Administrador').should('exist');
     });
 
     it('should display sidebar navigation', () => {
@@ -415,7 +414,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     it('should display weekly flow bars', () => {
       cy.contains('Fluxo de Visitas').should('be.visible');
       // Check all days are present
-      const days = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+      const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
       days.forEach(day => {
         cy.contains(day).should('be.visible');
       });

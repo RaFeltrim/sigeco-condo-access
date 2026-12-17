@@ -9,8 +9,8 @@ describe('Moradores - Add New Resident', () => {
   beforeEach(() => {
     // Login as admin
     cy.visit('/');
-    cy.get('input[type="text"]').type('admin');
-    cy.get('input[type="password"]').type('senha123');
+    cy.get('#username').type('admin');
+    cy.get('#password').type('senha123');
     cy.get('button[type="submit"]').click();
     
     // Navigate to Moradores page
@@ -115,8 +115,8 @@ describe('Moradores - Add New Resident', () => {
     cy.contains('button', 'Cadastrar Morador').click();
     
     // Switch to Unidades tab and back
-    cy.contains('button', 'Unidades').click();
-    cy.contains('button', 'Moradores').click();
+    cy.contains('[role="tab"]', 'Unidades').click();
+    cy.contains('[role="tab"]', 'Moradores').click();
     
     // Resident should still be there
     cy.contains('table tbody tr', 'Persistence Test').should('exist');
