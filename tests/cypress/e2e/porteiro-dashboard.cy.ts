@@ -34,7 +34,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
 
     it('should register visitor entry with all fields', () => {
       cy.get('#nome').type('João Silva');
-      cy.get('#documento').type('12345678901');
+      cy.get('#documento').type('12345678909');
       cy.get('#destino').click();
       cy.contains('Apto 101').click({ force: true });
       cy.get('#motivo').type('Visita familiar');
@@ -61,8 +61,8 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
 
     it('should format document automatically', () => {
       // Document formatting happens on blur, not on type
-      cy.get('#documento').type('12345678901').blur();
-      cy.get('#documento').should('have.value', '123.456.789-01');
+      cy.get('#documento').type('12345678909').blur();
+      cy.get('#documento').should('have.value', '123.456.789-09');
     });
 
     it('should prevent duplicate entries', () => {
@@ -89,7 +89,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.login('porteiro', 'senha123');
       // Register a visitor first
       cy.get('#nome').type('Ana Oliveira');
-      cy.get('#documento').type('11122233344');
+      cy.get('#documento').type('11122233396');
       cy.get('#destino').click();
       cy.contains('Apto 201').click({ force: true });
       cy.get('button[type="submit"]').click();
@@ -119,8 +119,8 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.login('porteiro', 'senha123');
       // Register multiple visitors
       const visitors = [
-        { name: 'Carlos Lima', doc: '55566677788', dest: 'Apto 301' },
-        { name: 'Julia Mendes', doc: '99988877766', dest: 'Apto 302' },
+        { name: 'Carlos Lima', doc: '55566677720', dest: 'Apto 301' },
+        { name: 'Julia Mendes', doc: '99988877714', dest: 'Apto 302' },
       ];
       
       visitors.forEach((v) => {
@@ -139,7 +139,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
     });
 
     it('should search and checkout visitor by document', () => {
-      cy.get('input[placeholder*="visitante"]').first().type('999888');
+      cy.get('input[placeholder*="visitante"]').first().type('999.888');
       cy.contains('Julia Mendes').should('be.visible');
     });
   });
@@ -195,7 +195,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
 
     it('should persist data after page reload', () => {
       cy.get('#nome').type('Roberto Silva');
-      cy.get('#documento').type('11111111111');
+      cy.get('#documento').type('11111111200');
       cy.get('#destino').click();
       cy.contains('Apto 101').click({ force: true });
       cy.get('button[type="submit"]').click();
@@ -241,7 +241,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.intercept('POST', '/api/visitors', { statusCode: 500 }).as('serverError');
       
       cy.get('#nome').type('Error Test');
-      cy.get('#documento').type('00000000000');
+      cy.get('#documento').type('22233344405');
       cy.get('#destino').click();
       cy.contains('Apto 101').click();
       cy.get('button[type="submit"]').click();
@@ -252,7 +252,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
 
     it('should show loading states', () => {
       cy.get('#nome').type('Loading Test');
-      cy.get('#documento').type('00000000001');
+      cy.get('#documento').type('33344455508');
       cy.get('#destino').click();
       cy.contains('Apto 101').click();
       cy.get('button[type="submit"]').click();
