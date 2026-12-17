@@ -32,7 +32,7 @@ describe('Moradores - Add New Resident', () => {
       cy.get('[data-testid="input-telefone-morador"]').type('(11) 98888-7777');
       
       // Select unit - click the combobox trigger
-      cy.contains('label', 'Unidade').parent().find('button').click();
+      cy.get('[role="dialog"]').contains('label', 'Unidade *').parent().find('button').click();
       // Select the first available unit (103 - Vago)
       cy.contains('[role="option"]', '103').click();
       
@@ -40,7 +40,7 @@ describe('Moradores - Add New Resident', () => {
       cy.get('input[placeholder="CPF ou RG"]').first().type('111.444.777-35');
       
       // Select type
-      cy.contains('label', 'Tipo').parent().find('button').click();
+      cy.get('[role="dialog"]').contains('label', 'Tipo *').parent().find('button').click();
       cy.contains('[role="option"]', 'Proprietário').click();
       
       // Submit the form
@@ -85,14 +85,14 @@ describe('Moradores - Add New Resident', () => {
     cy.get('[data-testid="input-telefone-morador"]').type('123'); // Invalid
     
     // Select unit
-    cy.contains('label', 'Unidade').parent().find('button').click();
+    cy.get('[role="dialog"]').contains('label', 'Unidade *').parent().find('button').click();
     cy.contains('[role="option"]', '103').click();
     
     // Document
     cy.get('input[placeholder="CPF ou RG"]').first().type('111.444.777-35');
     
     // Type
-    cy.contains('label', 'Tipo').parent().find('button').click();
+    cy.get('[role="dialog"]').contains('label', 'Tipo *').parent().find('button').click();
     cy.contains('[role="option"]', 'Proprietário').click();
     
     // Submit
@@ -107,10 +107,10 @@ describe('Moradores - Add New Resident', () => {
     cy.get('[data-testid="btn-novo-morador"]').click();
     cy.get('[data-testid="input-nome-morador"]').type('Persistence Test');
     cy.get('[data-testid="input-email-morador"]').type('persist@test.com');
-    cy.contains('label', 'Unidade').parent().find('button').click();
+    cy.get('[role="dialog"]').contains('label', 'Unidade *').parent().find('button').click();
     cy.contains('[role="option"]', '103').click();
     cy.get('input[placeholder="CPF ou RG"]').first().type('529.982.247-25');
-    cy.contains('label', 'Tipo').parent().find('button').click();
+    cy.get('[role="dialog"]').contains('label', 'Tipo *').parent().find('button').click();
     cy.contains('[role="option"]', 'Locatário').click();
     cy.contains('button', 'Cadastrar Morador').click();
     
