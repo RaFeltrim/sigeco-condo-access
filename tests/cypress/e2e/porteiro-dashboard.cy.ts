@@ -199,6 +199,8 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.get('#destino').click();
       cy.contains("[role=\"option\"]", 'Apto 101').click();
       cy.get('button[type="submit"]').click();
+      cy.contains('Entrada registrada com sucesso').should('be.visible');
+      cy.contains('Roberto Silva').should('be.visible');
       
       cy.reload();
       cy.contains('Roberto Silva').should('be.visible');

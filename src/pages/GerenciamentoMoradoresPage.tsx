@@ -855,7 +855,7 @@ const GerenciamentoMoradoresPage = () => {
               <div className="space-y-2">
                 <Label>Tipo *</Label>
                 <Select 
-                  value={editingMorador.tipo.toLowerCase()} 
+                  value={editingMorador.tipo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()} 
                   onValueChange={(value) => {
                     const tipoMap: Record<string, string> = {
                       'proprietario': 'Proprietário',
@@ -865,7 +865,7 @@ const GerenciamentoMoradoresPage = () => {
                     setEditingMorador({...editingMorador, tipo: tipoMap[value] || value});
                   }}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Tipo do morador">
                     <SelectValue placeholder="Selecione o tipo" />
                   </SelectTrigger>
                   <SelectContent>
@@ -888,7 +888,7 @@ const GerenciamentoMoradoresPage = () => {
                     setEditingMorador({...editingMorador, status: statusMap[value] || value});
                   }}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Status do morador">
                     <SelectValue placeholder="Selecione o status" />
                   </SelectTrigger>
                   <SelectContent>
