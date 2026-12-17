@@ -173,7 +173,7 @@ export function loadVisitors(): Visitor[] {
     // Validate and deserialize each visitor
     const visitors: Visitor[] = [];
     for (const item of parsed) {
-      const visitor = deserializeVisitor(JSON.stringify(item));
+      const visitor = deserializeVisitor(typeof item === 'string' ? item : JSON.stringify(item));
       if (visitor !== null) {
         visitors.push(visitor);
       }
