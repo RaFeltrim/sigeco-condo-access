@@ -6,7 +6,7 @@
 
 describe('Moradores - Edit Resident', () => {
   beforeEach(() => {
-    cy.visit('http://localhost:5173');
+    cy.visit('/');
     cy.get('input[type="text"]').type('admin');
     cy.get('input[type="password"]').type('senha123');
     cy.get('button[type="submit"]').click();
