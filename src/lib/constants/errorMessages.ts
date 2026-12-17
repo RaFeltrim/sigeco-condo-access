@@ -17,7 +17,7 @@ export const ERROR_MESSAGES = {
     required: 'Documento é obrigatório',
     invalidCPF: 'CPF inválido',
     invalidRG: 'RG inválido',
-    invalidFormat: 'Formato de documento inválido',
+    invalidFormat: 'Documento deve ser um CPF (11 dígitos) ou RG (7-9 dígitos)',
   },
   
   // Destination validation errors
