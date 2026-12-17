@@ -99,11 +99,11 @@ describe('Moradores - Edit Resident', () => {
     });
 
     // Change tipo from Locatário to Proprietário
-    cy.get('[role="dialog"]').contains('label', 'Tipo *').parent().find('button').click();
+    cy.get('[role="dialog"]').contains('label', 'Tipo *').parent().find('button[role="combobox"]').click();
     cy.contains('[role="option"]', 'Proprietário').click();
 
     // Change status to Inativo
-    cy.get('[role="dialog"]').contains('label', 'Status *').parent().find('button').click();
+    cy.get('[role="dialog"]').contains('label', 'Status *').parent().find('button[role="combobox"]').click();
     cy.contains('[role="option"]', 'Inativo').click();
 
     // Save

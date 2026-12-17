@@ -74,6 +74,11 @@ export default defineConfig({
             }, null, 2)
           );
           console.log(`\n✗ ${testErrors.length} test errors logged to ${errorLogPath}`);
+          // Surface failures as GitHub Actions annotations (readable via API)
+          testErrors.forEach((e) => {
+            const msg = `${e.spec} > ${e.test} :: ${e.error}`.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+            console.log(`::error title=Cypress failure::${msg}`);
+          });
         } else {
           console.log('\n✓ All tests passed!');
         }

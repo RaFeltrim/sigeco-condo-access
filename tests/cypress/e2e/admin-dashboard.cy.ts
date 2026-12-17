@@ -239,7 +239,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
 
     it('should have filter options', () => {
       // Check for filter selects
-      cy.get('select, button[role="combobox"]').should('exist');
+      cy.get('button[role="combobox"]').should('have.length.at.least', 3);
     });
 
     it('should have export buttons', () => {
