@@ -241,7 +241,7 @@ const ControleInsumosPage = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
-                <form onSubmit={handleCadastroFuncionario} className="space-y-4">
+                <form onSubmit={handleCadastroFuncionario} className="space-y-4" noValidate>
                   <div className="space-y-2">
                     <Label>Nome Completo *</Label>
                     <Input
@@ -414,7 +414,7 @@ const ControleInsumosPage = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
-                <form onSubmit={handleCadastroPrestador} className="space-y-4">
+                <form onSubmit={handleCadastroPrestador} className="space-y-4" noValidate>
                   <div className="space-y-2">
                     <Label>Responsável *</Label>
                     <Input

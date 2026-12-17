@@ -55,10 +55,8 @@ jobs:
     
     - name: Extract and check build artifacts
       run: |
-        # Create a temporary container to copy build artifacts
-        docker create --name temp-build sigeco-ci:validate
-        docker cp temp-build:/app/dist ./dist
-        docker rm temp-build
+        # Build inside container and copy dist out via volume (dist never enters image layers)
+        docker run --rm -v "$PWD:/out" sigeco-ci:validate sh -c "npm run build && cp -r dist /out/dist"
         
         echo "✓ Build completed successfully"
         echo "Build size:"

@@ -47,6 +47,7 @@ export function useDocumentInput(initialValue: string = ''): UseDocumentInputRet
     // Apply formatting
     const formatted = formatDocument(newValue, detectedType !== 'UNKNOWN' ? detectedType : undefined);
     setFormattedValue(formatted);
+    setIsValid(validateDocument(newValue).isValid);
     
     // Clear error while typing (will validate on blur)
     if (touched) {
@@ -65,8 +66,13 @@ export function useDocumentInput(initialValue: string = ''): UseDocumentInputRet
       return;
     }
     
-    // Validate document
+    // Validate document and show the mask in the input itself
     const validation = validateDocument(value);
+    if (validation.isValid) {
+      const formatted = formatDocument(value, validation.type !== 'UNKNOWN' ? validation.type : undefined);
+      setValue(formatted);
+      setFormattedValue(formatted);
+    }
     setIsValid(validation.isValid);
     setError(validation.error || null);
     setType(validation.type);

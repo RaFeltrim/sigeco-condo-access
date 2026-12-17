@@ -113,7 +113,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display residents management page', () => {
-      cy.contains('Gerenciamento de Moradores').should('be.visible');
+      cy.contains('h1', 'Gerenciamento de Moradores').should('be.visible');
     });
 
     it('should show statistics cards', () => {
@@ -130,25 +130,27 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     it('should have add resident form', () => {
       // Wait for page to fully load
       cy.contains('Total de Moradores', { timeout: 10000 }).should('be.visible');
-      // Check form fields exist
-      cy.get('#nome', { timeout: 5000 }).should('be.visible');
-      cy.get('#email', { timeout: 5000 }).should('be.visible');
-      cy.get('#telefone', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="btn-novo-morador"]').click();
+      cy.get('[data-testid="input-nome-morador"]', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="input-email-morador"]', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="input-telefone-morador"]', { timeout: 5000 }).should('be.visible');
     });
 
     it('should validate required fields', () => {
       cy.contains('Total de Moradores', { timeout: 10000 }).should('be.visible');
-      cy.get('button[type="submit"]', { timeout: 5000 }).click();
-      cy.contains('Campos obrigatórios faltando', { timeout: 5000 }).should('be.visible');
+      cy.get('[data-testid="btn-novo-morador"]').click();
+      cy.contains('button', 'Cadastrar Morador').click();
+      cy.contains('Erro na validação', { timeout: 5000 }).should('be.visible');
     });
 
     it('should validate phone format', () => {
       cy.contains('Total de Moradores', { timeout: 10000 }).should('be.visible');
-      cy.get('#nome', { timeout: 5000 }).type('Test User');
-      cy.get('#email').type('test@test.com');
-      cy.get('#telefone').type('123');
-      cy.get('#documento').type('12345678901');
-      cy.get('button[type="submit"]').click();
+      cy.get('[data-testid="btn-novo-morador"]').click();
+      cy.get('[data-testid="input-nome-morador"]', { timeout: 5000 }).type('Test User');
+      cy.get('[data-testid="input-email-morador"]').type('test@test.com');
+      cy.get('[data-testid="input-telefone-morador"]').type('123');
+      cy.get('input[placeholder="CPF ou RG"]').first().type('111.444.777-35');
+      cy.contains('button', 'Cadastrar Morador').click();
       cy.contains('Telefone inválido', { timeout: 5000 }).should('be.visible');
     });
 
@@ -166,7 +168,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display scheduling page', () => {
-      cy.contains('Agendamento de Visitas').should('be.visible');
+      cy.contains('h1', 'Agendamento de Visitas').should('be.visible');
     });
 
     it('should show statistics cards', () => {
@@ -176,8 +178,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display appointments table', () => {
-      cy.get('table').should('exist');
-      // Check for existing appointments
+      cy.contains('Todos os Agendamentos').should('be.visible');
       cy.contains('Dr. Carlos Mendes').should('be.visible');
     });
 
@@ -185,12 +186,14 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
       // Wait for page to fully load
       cy.contains('Agendamentos Hoje', { timeout: 10000 }).should('be.visible');
       // Check form fields exist
-      cy.get('#visitante', { timeout: 5000 }).should('be.visible');
-      cy.get('#destino-agendamento', { timeout: 5000 }).should('be.visible');
+      cy.contains('button', 'Novo Agendamento').click();
+      cy.get('input[placeholder="Nome completo"]', { timeout: 5000 }).should('be.visible');
+      cy.get('input[placeholder="Ex: Apto 101"]', { timeout: 5000 }).should('be.visible');
     });
 
     it('should validate required fields', () => {
       cy.contains('Agendamentos Hoje', { timeout: 10000 }).should('be.visible');
+      cy.contains('button', 'Novo Agendamento').click();
       cy.get('button', { timeout: 5000 }).contains('Agendar Visita').click();
       cy.contains('Campos obrigatórios faltando', { timeout: 5000 }).should('be.visible');
     });
@@ -199,9 +202,9 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
       // Wait for page to fully load
       cy.contains('Agendamentos Hoje', { timeout: 10000 }).should('be.visible');
       // Try to schedule at the same time/place as existing appointment
-      cy.get('#visitante', { timeout: 5000 }).type('Test Visitor');
-      cy.get('#destino-agendamento').click();
-      cy.contains('Apto 205', { timeout: 5000 }).click({ force: true });
+      cy.contains('button', 'Novo Agendamento').click();
+      cy.get('input[placeholder="Nome completo"]', { timeout: 5000 }).type('Test Visitor');
+      cy.get('input[placeholder="Ex: Apto 101"]').type('Apto 205');
       // Set date and time that conflicts
       cy.get('button').contains('Agendar Visita').click();
       // Should show conflict or success based on implementation
@@ -221,7 +224,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display reports page', () => {
-      cy.contains('Relatórios').should('be.visible');
+      cy.contains('h1', 'Relatórios de Acesso').should('be.visible');
     });
 
     it('should show report statistics', () => {
@@ -236,7 +239,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
 
     it('should have filter options', () => {
       // Check for filter selects
-      cy.get('select, button[role="combobox"]').should('exist');
+      cy.get('button[role="combobox"]').should('have.length.at.least', 3);
     });
 
     it('should have export buttons', () => {
@@ -262,7 +265,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display inventory control page', () => {
-      cy.contains('Controle de Insumos').should('be.visible');
+      cy.contains('h1', 'Controle de Insumos').should('be.visible');
     });
   });
 
@@ -273,7 +276,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display security page', () => {
-      cy.contains('Backup e Segurança').should('be.visible');
+      cy.contains('h1', 'Segurança e Backup').should('be.visible');
     });
 
     it('should show backup options', () => {
@@ -289,7 +292,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display advanced support page', () => {
-      cy.contains('Suporte Avançado').should('be.visible');
+      cy.contains('h1', 'Suporte e Manutenção').should('be.visible');
     });
   });
 
@@ -348,12 +351,12 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     });
 
     it('should display logo in header', () => {
-      cy.get('header').should('be.visible');
+      cy.contains('Painel de Controle').should('be.visible');
     });
 
     it('should show notification system', () => {
       // Notification system should be present
-      cy.get('header').should('exist');
+      cy.contains('Administrador').should('exist');
     });
 
     it('should display sidebar navigation', () => {
@@ -411,7 +414,7 @@ describe('Admin Dashboard - Complete E2E Coverage', () => {
     it('should display weekly flow bars', () => {
       cy.contains('Fluxo de Visitas').should('be.visible');
       // Check all days are present
-      const days = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+      const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
       days.forEach(day => {
         cy.contains(day).should('be.visible');
       });

@@ -6,7 +6,7 @@ import { componentTagger } from "lovable-tagger";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
-    host: "::",
+    host: process.env.CI ? "0.0.0.0" : "localhost", // CI container: port-publish needs 0.0.0.0; local stays localhost
     port: 9323,
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),

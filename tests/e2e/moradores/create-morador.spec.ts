@@ -13,8 +13,8 @@ test.describe('Create Morador Flow', () => {
     await page.goto('/');
     
     // Login as admin with correct credentials
-    await page.fill('input[name="username"], input[type="text"]', 'admin');
-    await page.fill('input[name="password"], input[type="password"]', 'a');
+    await page.fill('#username', 'admin');
+    await page.fill('#password', 'a');
     await page.click('button[type="submit"]');
     
     // Wait for admin dashboard to load
@@ -33,14 +33,16 @@ test.describe('Create Morador Flow', () => {
     await expect(page.getByRole('heading', { name: 'Cadastrar Novo Morador' })).toBeVisible({ timeout: 5000 });
     
     // Fill in morador details
-    await page.fill('input[placeholder*="Nome completo"]', 'João Silva Teste');
-    await page.fill('input[placeholder*="Email"]', 'joao.silva.teste@example.com');
+    await page.fill('input[placeholder="Digite o nome completo"]', 'João Silva Teste');
+    await page.fill('input[placeholder="email@exemplo.com"]', 'joao.silva.teste@example.com');
     await page.fill('input[placeholder*="99999-9999"]', '11999999999');
-    await page.fill('input[placeholder*="CPF"]', '12345678900');
+    await page.fill('input[placeholder*="CPF"]', '11144477735');
     
     // Select unidade using combobox
-    await page.click('button[role="combobox"]');
-    await page.click('text=101');
+    await page.click('button[role="combobox"][aria-label="Selecionar unidade"]');
+    await page.getByRole('option', { name: /Apto 103/ }).click();
+    await page.click('button[role="combobox"]:has-text("Selecione o tipo")');
+    await page.getByRole('option', { name: 'Proprietário', exact: true }).click();
     
     // Submit form
     await page.click('button:has-text("Cadastrar Morador")');
@@ -60,7 +62,7 @@ test.describe('Create Morador Flow', () => {
     await page.click('button:has-text("Cadastrar Morador")');
     
     // Check for validation error message
-    await expect(page.getByText('Campos obrigatórios faltando')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText('Erro na validação')).toBeVisible({ timeout: 5000 });
   });
 
   test('should validate email format', async ({ page }) => {
@@ -68,12 +70,12 @@ test.describe('Create Morador Flow', () => {
     await expect(page.getByRole('heading', { name: 'Cadastrar Novo Morador' })).toBeVisible({ timeout: 5000 });
     
     // Fill with invalid email
-    await page.fill('input[placeholder*="Nome completo"]', 'João Silva');
-    await page.fill('input[placeholder*="Email"]', 'invalid-email');
+    await page.fill('input[placeholder="Digite o nome completo"]', 'João Silva');
+    await page.fill('input[placeholder="email@exemplo.com"]', 'invalid-email');
     
     // Select unidade
-    await page.click('button[role="combobox"]');
-    await page.click('text=101');
+    await page.click('button[role="combobox"][aria-label="Selecionar unidade"]');
+    await page.getByRole('option', { name: /Apto 103/ }).click();
     
     await page.click('button:has-text("Cadastrar Morador")');
     
@@ -86,13 +88,13 @@ test.describe('Create Morador Flow', () => {
     await expect(page.getByRole('heading', { name: 'Cadastrar Novo Morador' })).toBeVisible({ timeout: 5000 });
     
     // Fill with invalid CPF
-    await page.fill('input[placeholder*="Nome completo"]', 'João Silva');
-    await page.fill('input[placeholder*="Email"]', 'joao@example.com');
+    await page.fill('input[placeholder="Digite o nome completo"]', 'João Silva');
+    await page.fill('input[placeholder="email@exemplo.com"]', 'joao@example.com');
     await page.fill('input[placeholder*="CPF"]', '11111111111');
     
     // Select unidade
-    await page.click('button[role="combobox"]');
-    await page.click('text=101');
+    await page.click('button[role="combobox"][aria-label="Selecionar unidade"]');
+    await page.getByRole('option', { name: /Apto 103/ }).click();
     
     await page.click('button:has-text("Cadastrar Morador")');
     
@@ -111,11 +113,11 @@ test.describe('Create Morador Flow', () => {
     await expect(page.getByRole('heading', { name: 'Cadastrar Novo Morador' })).toBeVisible({ timeout: 5000 });
     
     // Fill some data
-    await page.fill('input[placeholder*="Nome completo"]', 'João Silva');
-    await page.fill('input[placeholder*="Email"]', 'joao@example.com');
+    await page.fill('input[placeholder="Digite o nome completo"]', 'João Silva');
+    await page.fill('input[placeholder="email@exemplo.com"]', 'joao@example.com');
     
     // Click cancel button (X or Cancelar)
-    const cancelButton = page.locator('button:has-text("Cancelar"), button[aria-label="Close"]').first();
+    const cancelButton = page.getByRole('button', { name: 'Close', exact: true });
     await cancelButton.click();
     
     // Modal should close

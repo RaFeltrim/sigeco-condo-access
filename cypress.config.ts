@@ -61,7 +61,7 @@ export default defineConfig({
       });
 
       // Save errors to file after all tests
-      on('after:run', () => {
+      on('after:run', async () => {
         if (testErrors.length > 0) {
           fs.writeFileSync(
             errorLogPath,
@@ -74,6 +74,21 @@ export default defineConfig({
             }, null, 2)
           );
           console.log(`\n✗ ${testErrors.length} test errors logged to ${errorLogPath}`);
+          // Surface failures as GitHub Actions annotations + PR comment (CI observability)
+          testErrors.forEach((e) => {
+            const msg = `${e.spec} > ${e.test} :: ${e.error}`.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+            console.log(`::error title=Cypress failure::${msg}`);
+          });
+          const token = process.env.GITHUB_TOKEN;
+          if (token && process.env.CI) {
+            const body = 'Cypress failures (' + testErrors.length + ' attempts):\n' +
+              testErrors.map((e) => '- `' + e.spec + '` > ' + e.test + ' :: ' + e.error.split('\n')[0]).join('\n');
+            await fetch('https://api.github.com/repos/RaFeltrim/sigeco-condo-access/issues/23/comments', {
+              method: 'POST',
+              headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ body }),
+            }).catch(() => undefined);
+          }
         } else {
           console.log('\n✓ All tests passed!');
         }

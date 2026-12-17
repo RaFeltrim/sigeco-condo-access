@@ -6,12 +6,12 @@
 
 describe('Moradores - Edit Resident', () => {
   beforeEach(() => {
-    cy.visit('http://localhost:5173');
-    cy.get('input[type="text"]').type('admin');
-    cy.get('input[type="password"]').type('senha123');
+    cy.visit('/');
+    cy.get('#username').type('admin');
+    cy.get('#password').type('senha123');
     cy.get('button[type="submit"]').click();
     cy.contains('button', 'Gerenciamento de Moradores').click();
-    cy.url().should('include', '/moradores');
+    cy.url().should('include', '/admin-dashboard');
   });
 
   it('should edit an existing resident and update the table', () => {
@@ -99,11 +99,11 @@ describe('Moradores - Edit Resident', () => {
     });
 
     // Change tipo from Locatário to Proprietário
-    cy.contains('label', 'Tipo').parent().find('button').click();
+    cy.get('button[aria-label="Tipo do morador"]').click();
     cy.contains('[role="option"]', 'Proprietário').click();
 
     // Change status to Inativo
-    cy.contains('label', 'Status').parent().find('button').click();
+    cy.get('button[aria-label="Status do morador"]').click();
     cy.contains('[role="option"]', 'Inativo').click();
 
     // Save

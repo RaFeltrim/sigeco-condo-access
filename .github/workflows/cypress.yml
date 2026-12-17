@@ -41,7 +41,7 @@ jobs:
             -p 9323:9323 \
             -e CI=true \
             sigeco-ci:latest \
-            npm run dev
+            npm run dev -- --host 0.0.0.0 --port 9323
       
       - name: Wait for dev server to be ready
         run: |

@@ -6,29 +6,25 @@
 
 describe('Agendamentos - Add Appointment', () => {
   beforeEach(() => {
-    cy.visit('http://localhost:5173');
-    cy.get('input[type="text"]').type('admin');
-    cy.get('input[type="password"]').type('senha123');
+    cy.visit('/');
+    cy.get('#username').type('admin');
+    cy.get('#password').type('senha123');
     cy.get('button[type="submit"]').click();
     cy.contains('button', 'Agendamento').click();
-    cy.url().should('include', '/agendamento');
+    cy.url().should('include', '/admin-dashboard');
   });
 
   it('should add a new appointment and display in the list', () => {
-    // Get initial count
-    cy.get('[data-testid="appointment-card"]').then(($cards) => {
-      const initialCount = $cards.length;
-
       // Open new appointment dialog
       cy.contains('button', 'Novo Agendamento').click();
 
       // Fill form
-      cy.get('input[placeholder*="visitante"]').type('Pedro Eletricista');
-      cy.get('input[placeholder*="documento"]').type('111.222.333-44');
-      cy.get('input[placeholder*="telefone"]').type('(11) 98765-4321');
+      cy.get('input[placeholder="Nome completo"]').type('Pedro Eletricista');
+      cy.get('input[placeholder="CPF ou RG"]').type('111.222.333-44');
+      cy.get('input[placeholder="(11) 99999-9999"]').type('(11) 98765-4321');
       
       // Select destination
-      cy.contains('label', 'Unidade de Destino').parent().find('input').type('Apto 303');
+      cy.contains('label', 'Destino da Visita').parent().find('input').type('Apto 303');
       
       // Set future date and time
       const tomorrow = new Date();
@@ -39,7 +35,8 @@ describe('Agendamentos - Add Appointment', () => {
       cy.get('input[type="time"]').type('10:00');
       
       // Fill motivo
-      cy.get('input[placeholder*="motivo"]').type('Manutenção elétrica');
+      cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
+      cy.get('[role="option"]').contains('Manutenção').click();
       
       // Submit
       cy.contains('button[type="submit"]', 'Agendar Visita').click();
@@ -50,7 +47,6 @@ describe('Agendamentos - Add Appointment', () => {
       // Verify new appointment appears
       cy.contains('Pedro Eletricista').should('exist');
       cy.contains('Apto 303').should('exist');
-    });
   });
 
   it('should validate required fields', () => {
@@ -67,14 +63,15 @@ describe('Agendamentos - Add Appointment', () => {
     cy.contains('button', 'Novo Agendamento').click();
     
     // Fill with past date
-    cy.get('input[placeholder*="visitante"]').type('Test User');
-    cy.get('input[placeholder*="documento"]').type('111.222.333-44');
-    cy.contains('label', 'Unidade de Destino').parent().find('input').type('Apto 101');
+    cy.get('input[placeholder="Nome completo"]').type('Test User');
+    cy.get('input[placeholder="CPF ou RG"]').type('111.222.333-44');
+    cy.contains('label', 'Destino da Visita').parent().find('input').type('Apto 101');
     
     cy.get('input[type="date"]').type('2020-01-01');
     cy.get('input[type="time"]').type('10:00');
     
-    cy.get('input[placeholder*="motivo"]').type('Test');
+    cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
+      cy.get('[role="option"]').contains('Outro').click();
     
     cy.contains('button[type="submit"]', 'Agendar Visita').click();
     
@@ -91,12 +88,13 @@ describe('Agendamentos - Add Appointment', () => {
     tomorrow.setDate(tomorrow.getDate() + 1);
     const dateStr = tomorrow.toISOString().split('T')[0];
     
-    cy.get('input[placeholder*="visitante"]').type('First Visitor');
-    cy.get('input[placeholder*="documento"]').type('111.111.111-11');
-    cy.contains('label', 'Unidade de Destino').parent().find('input').type('Apto 205');
+    cy.get('input[placeholder="Nome completo"]').type('First Visitor');
+    cy.get('input[placeholder="CPF ou RG"]').type('111.111.111-11');
+    cy.contains('label', 'Destino da Visita').parent().find('input').type('Apto 205');
     cy.get('input[type="date"]').type(dateStr);
     cy.get('input[type="time"]').type('14:00');
-    cy.get('input[placeholder*="motivo"]').type('Test 1');
+    cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
+      cy.get('[role="option"]').contains('Outro').click();
     cy.contains('button[type="submit"]', 'Agendar Visita').click();
     cy.contains('Agendamento criado com sucesso').should('be.visible');
     
@@ -104,12 +102,13 @@ describe('Agendamentos - Add Appointment', () => {
     cy.wait(500);
     cy.contains('button', 'Novo Agendamento').click();
     
-    cy.get('input[placeholder*="visitante"]').type('Second Visitor');
-    cy.get('input[placeholder*="documento"]').type('222.222.222-22');
-    cy.contains('label', 'Unidade de Destino').parent().find('input').type('Apto 205');
+    cy.get('input[placeholder="Nome completo"]').type('Second Visitor');
+    cy.get('input[placeholder="CPF ou RG"]').type('222.222.222-22');
+    cy.contains('label', 'Destino da Visita').parent().find('input').type('Apto 205');
     cy.get('input[type="date"]').type(dateStr);
     cy.get('input[type="time"]').type('14:30'); // 30 minutes later
-    cy.get('input[placeholder*="motivo"]').type('Test 2');
+    cy.get('[role="dialog"]').contains('label', 'Motivo da Visita').parent().find('button[role="combobox"]').click();
+      cy.get('[role="option"]').contains('Outro').click();
     cy.contains('button[type="submit"]', 'Agendar Visita').click();
     
     // Should show conflict error

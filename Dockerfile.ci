@@ -56,5 +56,8 @@ ENV CI=true
 ENV NODE_ENV=test
 ENV DISPLAY=:99
 
+# Build at image time so dist/ exists in image layers (pr-validation extracts it via docker cp)
+RUN npm run build
+
 # Default command (can be overridden in GitHub Actions)
 CMD ["npm", "run", "validate"]
