@@ -36,7 +36,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.get('#nome').type('João Silva');
       cy.get('#documento').type('12345678909');
       cy.get('#destino').click();
-      cy.contains('[role=\"option\"]', 'Apto 101').click();
+      cy.contains("[role=\"option\"]", 'Apto 101').click();
       cy.get('#motivo').type('Visita familiar');
       cy.get('button[type="submit"]').click();
       
@@ -53,7 +53,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.get('#nome').type('Maria Santos');
       cy.get('#documento').type('123');
       cy.get('#destino').click();
-      cy.contains('[role=\"option\"]', 'Apto 102').click();
+      cy.contains("[role=\"option\"]", 'Apto 102').click();
       cy.get('button[type="submit"]').click();
       
       cy.contains('Documento deve ser um CPF (11 dígitos) ou RG (7-9 dígitos)').should('be.visible');
@@ -70,7 +70,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.get('#nome').type('Pedro Costa');
       cy.get('#documento').type('98765432100');
       cy.get('#destino').click();
-      cy.contains('[role=\"option\"]', 'Apto 103').click();
+      cy.contains("[role=\"option\"]", 'Apto 103').click();
       cy.get('button[type="submit"]').click();
       cy.contains('Entrada registrada com sucesso').should('be.visible');
 
@@ -78,7 +78,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.get('#nome').type('Pedro Costa');
       cy.get('#documento').type('98765432100');
       cy.get('#destino').click();
-      cy.contains('[role=\"option\"]', 'Apto 103').click();
+      cy.contains("[role=\"option\"]", 'Apto 103').click();
       cy.get('button[type="submit"]').click();
       cy.contains('Visitante já está no prédio').should('be.visible');
     });
@@ -91,7 +91,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.get('#nome').type('Ana Oliveira');
       cy.get('#documento').type('11122233396');
       cy.get('#destino').click();
-      cy.contains('[role=\"option\"]', 'Apto 201').click();
+      cy.contains("[role=\"option\"]", 'Apto 201').click();
       cy.get('button[type="submit"]').click();
       cy.wait(1000);
     });
@@ -197,7 +197,7 @@ describe('Portal do Porteiro - Complete E2E Coverage', () => {
       cy.get('#nome').type('Roberto Silva');
       cy.get('#documento').type('11111111200');
       cy.get('#destino').click();
-      cy.contains('[role=\"option\"]', 'Apto 101').click();
+      cy.contains("[role=\"option\"]", 'Apto 101').click();
       cy.get('button[type="submit"]').click();
       
       cy.reload();
